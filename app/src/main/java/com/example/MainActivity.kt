@@ -7,25 +7,40 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -35,7 +50,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -52,7 +69,9 @@ import com.example.ui.HomeTabContent
 import com.example.ui.MainUiState
 import com.example.ui.MainViewModel
 import com.example.ui.SettingsTabContent
+import com.example.ui.theme.EmeraldActive
 import com.example.ui.theme.SPenRadialTheme
+import com.example.ui.theme.TechnicalAmber
 
 class MainActivity : ComponentActivity() {
 
@@ -156,41 +175,100 @@ fun SPenRadialCompanionApp(
     }
 
     val navItems = listOf(
-        Triple(CompanionTab.HOME, R.string.nav_home, Icons.Rounded.Home),
-        Triple(CompanionTab.APPS, R.string.nav_apps, Icons.Rounded.Apps),
-        Triple(CompanionTab.DEBUG, R.string.nav_debug, Icons.Rounded.BugReport),
-        Triple(CompanionTab.SETTINGS, R.string.nav_settings, Icons.Rounded.Settings),
+        Triple(CompanionTab.HOME, R.string.nav_home, Icons.Rounded.Home to Icons.Outlined.Home),
+        Triple(CompanionTab.APPS, R.string.nav_apps, Icons.Rounded.Apps to Icons.Outlined.Apps),
+        Triple(CompanionTab.DEBUG, R.string.nav_debug, Icons.Rounded.BugReport to Icons.Outlined.BugReport),
+        Triple(CompanionTab.SETTINGS, R.string.nav_settings, Icons.Rounded.Settings to Icons.Outlined.Settings),
     )
+
+    val isReady = uiState.isAccessibilityEnabled && uiState.isLogcatReaderActive
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val isWideScreen = maxWidth >= 600.dp
 
         Scaffold(
             contentWindowInsets = WindowInsets.safeDrawing,
+            containerColor = MaterialTheme.colorScheme.background,
             topBar = {
-                TopAppBar(
-                    title = {
-                        Text(
-                            text = stringResource(R.string.app_name),
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                    ),
-                )
+                Column {
+                    TopAppBar(
+                        title = {
+                            Text(
+                                text = stringResource(R.string.app_name),
+                                style = MaterialTheme.typography.titleLarge,
+                            )
+                        },
+                        actions = {
+                            Row(
+                                modifier = Modifier
+                                    .padding(end = 16.dp)
+                                    .clip(CircleShape)
+                                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(6.dp)
+                                        .clip(CircleShape)
+                                        .background(if (isReady) EmeraldActive else TechnicalAmber),
+                                )
+                                Text(
+                                    text = stringResource(if (isReady) R.string.status_active else R.string.status_inactive),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = MaterialTheme.colorScheme.background,
+                        ),
+                    )
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.7f),
+                    )
+                }
             },
             bottomBar = {
                 if (!isWideScreen) {
-                    NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                        navItems.forEach { (tab, labelRes, icon) ->
-                            NavigationBarItem(
-                                selected = selectedTab == tab,
-                                onClick = { selectedTab = tab },
-                                icon = { Icon(icon, contentDescription = stringResource(labelRes)) },
-                                label = { Text(stringResource(labelRes)) },
-                                modifier = Modifier.testTag("nav_bar_${tab.name.lowercase()}"),
-                            )
+                    Column {
+                        HorizontalDivider(
+                            thickness = 0.5.dp,
+                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.7f),
+                        )
+                        NavigationBar(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            tonalElevation = 0.dp,
+                        ) {
+                            navItems.forEach { (tab, labelRes, icons) ->
+                                val selected = selectedTab == tab
+                                NavigationBarItem(
+                                    selected = selected,
+                                    onClick = { selectedTab = tab },
+                                    icon = {
+                                        Icon(
+                                            imageVector = if (selected) icons.first else icons.second,
+                                            contentDescription = stringResource(labelRes),
+                                        )
+                                    },
+                                    label = {
+                                        Text(
+                                            text = stringResource(labelRes),
+                                            style = MaterialTheme.typography.labelSmall,
+                                        )
+                                    },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        indicatorColor = MaterialTheme.colorScheme.surfaceVariant,
+                                        selectedIconColor = MaterialTheme.colorScheme.onSurface,
+                                        selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    ),
+                                    modifier = Modifier.testTag("nav_bar_${tab.name.lowercase()}"),
+                                )
+                            }
                         }
                     }
                 }
@@ -205,16 +283,40 @@ fun SPenRadialCompanionApp(
                     NavigationRail(
                         containerColor = MaterialTheme.colorScheme.surface,
                     ) {
-                        navItems.forEach { (tab, labelRes, icon) ->
+                        navItems.forEach { (tab, labelRes, icons) ->
+                            val selected = selectedTab == tab
                             NavigationRailItem(
-                                selected = selectedTab == tab,
+                                selected = selected,
                                 onClick = { selectedTab = tab },
-                                icon = { Icon(icon, contentDescription = stringResource(labelRes)) },
-                                label = { Text(stringResource(labelRes)) },
+                                icon = {
+                                    Icon(
+                                        imageVector = if (selected) icons.first else icons.second,
+                                        contentDescription = stringResource(labelRes),
+                                    )
+                                },
+                                label = {
+                                    Text(
+                                        text = stringResource(labelRes),
+                                        style = MaterialTheme.typography.labelSmall,
+                                    )
+                                },
+                                colors = NavigationRailItemDefaults.colors(
+                                    indicatorColor = MaterialTheme.colorScheme.surfaceVariant,
+                                    selectedIconColor = MaterialTheme.colorScheme.onSurface,
+                                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                ),
                                 modifier = Modifier.testTag("nav_rail_${tab.name.lowercase()}"),
                             )
                         }
                     }
+                    Box(
+                        modifier = Modifier
+                            .width(0.5.dp)
+                            .fillMaxHeight()
+                            .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+                    )
                 }
 
                 Box(modifier = Modifier.weight(1f).fillMaxSize()) {

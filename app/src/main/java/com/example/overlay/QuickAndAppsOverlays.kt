@@ -166,8 +166,8 @@ fun QuickControlsOverlay(
                         },
                         valueRange = 10f..state.maxBrightness.toFloat(),
                         colors = SliderDefaults.colors(
-                            thumbColor = TechnicalAmber,
-                            activeTrackColor = TechnicalAmber,
+                            thumbColor = Color(0xFFF4F4F2),
+                            activeTrackColor = Color(0xFFF4F4F2),
                         ),
                         modifier = Modifier.testTag("controls_brightness_slider"),
                     )
@@ -175,6 +175,7 @@ fun QuickControlsOverlay(
                     Spacer(Modifier.height(6.dp))
                     FilledTonalButton(
                         onClick = onRequestBrightnessPermission,
+                        shape = CircleShape,
                         modifier = Modifier.fillMaxWidth().testTag("controls_brightness_perm_button"),
                     ) {
                         Text(text = stringResource(R.string.controls_brightness_perm_needed))
@@ -195,7 +196,7 @@ fun QuickControlsOverlay(
                             Icons.AutoMirrored.Rounded.VolumeUp
                         },
                         contentDescription = null,
-                        tint = ElectricCyan,
+                        tint = Color(0xFFA1A1AA),
                         modifier = Modifier.size(18.dp),
                     )
                     Text(
@@ -207,7 +208,7 @@ fun QuickControlsOverlay(
                     Text(
                         text = "${volumeSlider.roundToInt()} / ${state.maxMediaVolume}",
                         style = MaterialTheme.typography.labelMedium,
-                        color = ElectricCyan,
+                        color = Color(0xFFA1A1AA),
                     )
                 }
                 Slider(
@@ -218,8 +219,8 @@ fun QuickControlsOverlay(
                     },
                     valueRange = 0f..state.maxMediaVolume.toFloat(),
                     colors = SliderDefaults.colors(
-                        thumbColor = ElectricCyan,
-                        activeTrackColor = ElectricCyan,
+                        thumbColor = Color(0xFFF4F4F2),
+                        activeTrackColor = Color(0xFFF4F4F2),
                     ),
                     modifier = Modifier.testTag("controls_volume_slider"),
                 )
@@ -232,6 +233,7 @@ fun QuickControlsOverlay(
             ) {
                 FilledTonalButton(
                     onClick = onToggleMute,
+                    shape = CircleShape,
                     modifier = Modifier.weight(1f).testTag("controls_mute_button"),
                 ) {
                     Icon(
@@ -241,7 +243,7 @@ fun QuickControlsOverlay(
                             Icons.AutoMirrored.Rounded.VolumeOff
                         },
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(17.dp),
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
@@ -254,16 +256,17 @@ fun QuickControlsOverlay(
 
                 Button(
                     onClick = onLockScreen,
+                    shape = CircleShape,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFFF5E6C),
-                        contentColor = Color.White,
+                        containerColor = Color(0xFF27181B),
+                        contentColor = Color(0xFFF87171),
                     ),
                     modifier = Modifier.weight(1f).testTag("controls_lock_button"),
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Lock,
                         contentDescription = null,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(17.dp),
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
@@ -500,13 +503,13 @@ private fun FloatingCardContainer(
                 .width(cardWidthDp.dp)
                 .clip(RoundedCornerShape(24.dp))
                 .background(GraphiteSurface.copy(alpha = opacity))
-                .border(1.dp, GraphiteBorder, RoundedCornerShape(24.dp))
+                .border(0.5.dp, GraphiteBorder, RoundedCornerShape(24.dp))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = {},
                 )
-                .padding(16.dp),
+                .padding(18.dp),
         ) {
             content()
         }

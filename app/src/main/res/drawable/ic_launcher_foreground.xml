@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/spen_radial_icon"
+        android:drawable="@drawable/minimal_spen_icon_1796758185599"
         android:gravity="center" />
 </layer-list>

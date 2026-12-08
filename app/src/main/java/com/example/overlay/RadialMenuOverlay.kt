@@ -204,33 +204,26 @@ fun RadialMenuOverlay(
                 val center = Offset(size.width / 2f, size.height / 2f)
                 val ringRadius = size.minDimension / 2f - 10.dp.toPx()
 
-                // Base frosted graphite radial disc
+                // Matte obsidian radial disc
                 drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            GraphiteSurfaceHigh.copy(alpha = 0.96f),
-                            GraphiteBg.copy(alpha = 0.96f),
-                        ),
-                        center = center,
-                        radius = ringRadius + 8.dp.toPx(),
-                    ),
+                    color = GraphiteBg.copy(alpha = 0.94f),
                     radius = ringRadius + 6.dp.toPx(),
                     center = center,
                 )
 
-                // Outer precision track
+                // Hairline outer perimeter track
                 drawCircle(
-                    color = Color.White.copy(alpha = 0.14f),
+                    color = Color.White.copy(alpha = 0.12f),
                     radius = ringRadius + 5.dp.toPx(),
                     center = center,
-                    style = Stroke(width = 1.5.dp.toPx()),
+                    style = Stroke(width = 0.8.dp.toPx()),
                 )
 
-                // Four radial arc highlights
+                // Subtle arc indicator: quiet hairline normally, accent glow only on hover
                 petals.forEach { petal ->
                     val isHovered = hoveredSector == petal.sector
-                    val arcStroke = if (isHovered) 5.dp.toPx() else 2.5.dp.toPx()
-                    val arcColor = if (isHovered) petal.accent else petal.accent.copy(alpha = 0.35f)
+                    val arcStroke = if (isHovered) 3.dp.toPx() else 1.dp.toPx()
+                    val arcColor = if (isHovered) petal.accent else Color.White.copy(alpha = 0.08f)
                     drawArc(
                         color = arcColor,
                         startAngle = petal.angleDegrees - 36f,
@@ -242,16 +235,16 @@ fun RadialMenuOverlay(
                     )
                 }
 
-                // Subtle crosshairs dividing the 4 quadrants
-                val innerGap = 36.dp.toPx()
-                val outerEnd = ringRadius - 6.dp.toPx()
+                // Minimalist quadrant dividers
+                val innerGap = 34.dp.toPx()
+                val outerEnd = ringRadius - 8.dp.toPx()
                 listOf(45f, 135f, 225f, 315f).forEach { deg ->
                     val rad = deg * (PI.toFloat() / 180f)
                     drawLine(
-                        color = Color.White.copy(alpha = 0.10f),
+                        color = Color.White.copy(alpha = 0.06f),
                         start = Offset(center.x + cos(rad) * innerGap, center.y + sin(rad) * innerGap),
                         end = Offset(center.x + cos(rad) * outerEnd, center.y + sin(rad) * outerEnd),
-                        strokeWidth = 1.dp.toPx(),
+                        strokeWidth = 0.75.dp.toPx(),
                     )
                 }
             }
@@ -272,14 +265,14 @@ fun RadialMenuOverlay(
                     modifier = Modifier
                         .offset { IntOffset(offsetX, offsetY) }
                         .scale(petalScale)
-                        .size(72.dp)
+                        .size(70.dp)
                         .clip(CircleShape)
                         .background(
-                            if (isHovered) petal.accent.copy(alpha = 0.22f)
-                            else Color.White.copy(alpha = 0.05f),
+                            if (isHovered) petal.accent.copy(alpha = 0.16f)
+                            else GraphiteSurfaceHigh.copy(alpha = 0.85f),
                         )
                         .border(
-                            width = if (isHovered) 1.5.dp else 1.dp,
+                            width = if (isHovered) 1.dp else 0.5.dp,
                             color = if (isHovered) petal.accent else Color.White.copy(alpha = 0.12f),
                             shape = CircleShape,
                         )
@@ -292,16 +285,16 @@ fun RadialMenuOverlay(
                     Icon(
                         imageVector = petal.icon,
                         contentDescription = stringResource(petal.labelRes),
-                        tint = if (isHovered) petal.accent else Color.White,
-                        modifier = Modifier.size(24.dp),
+                        tint = if (isHovered) petal.accent else Color(0xFFF4F4F2),
+                        modifier = Modifier.size(22.dp),
                     )
                     Text(
                         text = stringResource(petal.labelRes),
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Medium,
                         ),
-                        color = if (isHovered) petal.accent else Color(0xFFE4EEF5),
+                        color = if (isHovered) petal.accent else Color(0xFFD4D4D8),
                         maxLines = 1,
                         textAlign = TextAlign.Center,
                     )
@@ -312,15 +305,15 @@ fun RadialMenuOverlay(
             val closeHovered = hoveredSector == RadialSector.CLOSE
             Box(
                 modifier = Modifier
-                    .size(54.dp)
+                    .size(50.dp)
                     .clip(CircleShape)
                     .background(
-                        if (closeHovered) Color(0xFFFF5E6C).copy(alpha = 0.28f)
-                        else GraphiteBg,
+                        if (closeHovered) Color(0xFFEF4444).copy(alpha = 0.20f)
+                        else Color(0xFF18181B),
                     )
                     .border(
-                        width = 1.5.dp,
-                        color = if (closeHovered) Color(0xFFFF5E6C) else Color.White.copy(alpha = 0.25f),
+                        width = 0.8.dp,
+                        color = if (closeHovered) Color(0xFFEF4444) else Color.White.copy(alpha = 0.18f),
                         shape = CircleShape,
                     )
                     .clickable { onDismiss() }
@@ -330,8 +323,8 @@ fun RadialMenuOverlay(
                 Icon(
                     imageVector = Icons.Rounded.Close,
                     contentDescription = stringResource(R.string.sector_close),
-                    tint = Color.White,
-                    modifier = Modifier.size(22.dp),
+                    tint = Color(0xFFF4F4F2),
+                    modifier = Modifier.size(20.dp),
                 )
             }
         }

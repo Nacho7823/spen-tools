@@ -133,13 +133,13 @@ fun SelectiveCropOverlay(
                     blendMode = BlendMode.Clear,
                 )
                 drawRect(
-                    color = ElectricCyan,
+                    color = Color.White,
                     topLeft = activeRect.topLeft,
                     size = activeRect.size,
-                    style = Stroke(width = 2.5.dp.toPx()),
+                    style = Stroke(width = 1.5.dp.toPx()),
                 )
 
-                val handleRadius = 7.dp.toPx()
+                val handleRadius = 5.dp.toPx()
                 listOf(
                     activeRect.topLeft,
                     activeRect.topRight,
@@ -147,13 +147,8 @@ fun SelectiveCropOverlay(
                     activeRect.bottomRight,
                 ).forEach { corner ->
                     drawCircle(
-                        color = TechnicalAmber,
-                        radius = handleRadius,
-                        center = corner,
-                    )
-                    drawCircle(
                         color = Color.White,
-                        radius = handleRadius * 0.45f,
+                        radius = handleRadius,
                         center = corner,
                     )
                 }
@@ -166,8 +161,8 @@ fun SelectiveCropOverlay(
                 .align(Alignment.TopCenter)
                 .padding(top = 36.dp, start = 16.dp, end = 16.dp)
                 .clip(RoundedCornerShape(24.dp))
-                .background(GraphiteBg.copy(alpha = 0.92f))
-                .border(1.dp, ElectricCyan.copy(alpha = 0.45f), RoundedCornerShape(24.dp))
+                .background(GraphiteBg.copy(alpha = 0.90f))
+                .border(0.5.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(24.dp))
                 .padding(horizontal = 18.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -183,7 +178,7 @@ fun SelectiveCropOverlay(
                 Text(
                     text = "${bmpW} × ${bmpH} px",
                     style = MaterialTheme.typography.labelMedium,
-                    color = ElectricCyan,
+                    color = Color(0xFFA1A1AA),
                 )
             }
         }
@@ -195,7 +190,7 @@ fun SelectiveCropOverlay(
                 .padding(bottom = 36.dp, start = 16.dp, end = 16.dp)
                 .clip(RoundedCornerShape(28.dp))
                 .background(GraphiteSurface.copy(alpha = 0.96f))
-                .border(1.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(28.dp))
+                .border(0.5.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(28.dp))
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -241,7 +236,7 @@ fun SelectiveCropOverlay(
                 },
                 enabled = activeRect.width >= 20f && activeRect.height >= 20f,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = ElectricCyan,
+                    containerColor = Color(0xFFF4F4F2),
                     contentColor = GraphiteBg,
                 ),
                 modifier = Modifier.testTag("crop_confirm_button"),

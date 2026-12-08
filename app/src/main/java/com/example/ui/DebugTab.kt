@@ -2,6 +2,7 @@ package com.example.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -9,8 +10,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -26,9 +30,6 @@ import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Terminal
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -82,16 +83,16 @@ fun DebugTabContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(horizontal = 24.dp, vertical = 20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
             modifier = Modifier
                 .widthIn(max = 1040.dp)
                 .fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = stringResource(R.string.debug_title),
                     style = MaterialTheme.typography.headlineMedium,
@@ -108,9 +109,9 @@ fun DebugTabContent(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(18.dp))
                     .background(MaterialTheme.colorScheme.surface)
-                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp))
-                    .padding(14.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    .border(0.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp))
+                    .padding(vertical = 12.dp, horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 DebugMetricCell(
                     label = stringResource(R.string.debug_metric_reader),
@@ -118,22 +119,34 @@ fun DebugTabContent(
                     accent = if (uiState.isLogcatReaderActive) EmeraldActive else TechnicalAmber,
                     modifier = Modifier.weight(1f),
                 )
+                Box(
+                    modifier = Modifier
+                        .width(0.5.dp)
+                        .height(28.dp)
+                        .background(MaterialTheme.colorScheme.outline),
+                )
                 DebugMetricCell(
                     label = stringResource(R.string.debug_metric_pipe_delay),
                     value = uiState.telemetry.lastPipeDelayMs?.let { "+${it} ms" } ?: "—",
                     accent = when {
                         uiState.telemetry.lastPipeDelayMs == null -> MaterialTheme.colorScheme.onSurfaceVariant
                         uiState.telemetry.lastPipeDelayMs <= 80L -> EmeraldActive
-                        uiState.telemetry.lastPipeDelayMs <= 250L -> ElectricCyan
+                        uiState.telemetry.lastPipeDelayMs <= 250L -> MaterialTheme.colorScheme.onSurface
                         else -> TechnicalAmber
                     },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).padding(start = 14.dp),
+                )
+                Box(
+                    modifier = Modifier
+                        .width(0.5.dp)
+                        .height(28.dp)
+                        .background(MaterialTheme.colorScheme.outline),
                 )
                 DebugMetricCell(
                     label = stringResource(R.string.debug_metric_click_gap),
                     value = uiState.telemetry.lastIntervalMs?.let { "${it} ms" } ?: "—",
-                    accent = ElectricCyan,
-                    modifier = Modifier.weight(1f),
+                    accent = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f).padding(start = 14.dp),
                 )
             }
 
@@ -146,18 +159,19 @@ fun DebugTabContent(
 
                 Column(
                     modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        FilledTonalButton(
+                        OutlinedButton(
                             onClick = onRestartLogcat,
+                            shape = CircleShape,
                             modifier = Modifier.testTag("debug_restart_logcat_button"),
                         ) {
-                            Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.debug_btn_restart))
                         }
@@ -175,17 +189,19 @@ fun DebugTabContent(
 
                         OutlinedButton(
                             onClick = copyAction,
+                            shape = CircleShape,
                             modifier = Modifier.testTag("debug_copy_button"),
                         ) {
-                            Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.debug_btn_copy))
                         }
                         OutlinedButton(
                             onClick = clearAction,
+                            shape = CircleShape,
                             modifier = Modifier.testTag("debug_clear_button"),
                         ) {
-                            Icon(Icons.Rounded.DeleteOutline, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Rounded.DeleteOutline, contentDescription = null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.debug_btn_clear))
                         }
@@ -193,39 +209,28 @@ fun DebugTabContent(
 
                     if (!isSideBySide) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .padding(4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
-                            FilterChip(
+                            MinimalSegmentedPill(
+                                label = "${stringResource(R.string.debug_tab_events)} (${uiState.debugEvents.size})",
                                 selected = selectedMode == DebugSubTab.EVENTS,
                                 onClick = { selectedMode = DebugSubTab.EVENTS },
-                                label = {
-                                    Text("${stringResource(R.string.debug_tab_events)} (${uiState.debugEvents.size})")
-                                },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = ElectricCyan.copy(alpha = 0.16f),
-                                    selectedLabelColor = ElectricCyan,
-                                ),
-                                modifier = Modifier.testTag("debug_mode_events_chip"),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("debug_mode_events_chip"),
                             )
-                            FilterChip(
+                            MinimalSegmentedPill(
+                                label = "${stringResource(R.string.debug_tab_raw_logs)} (${uiState.rawLogs.size})",
                                 selected = selectedMode == DebugSubTab.RAW_LOGS,
                                 onClick = { selectedMode = DebugSubTab.RAW_LOGS },
-                                label = {
-                                    Text("${stringResource(R.string.debug_tab_raw_logs)} (${uiState.rawLogs.size})")
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        Icons.Rounded.Terminal,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(16.dp),
-                                    )
-                                },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = ElectricCyan.copy(alpha = 0.16f),
-                                    selectedLabelColor = ElectricCyan,
-                                ),
-                                modifier = Modifier.testTag("debug_mode_raw_chip"),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("debug_mode_raw_chip"),
                             )
                         }
                     }
@@ -279,6 +284,35 @@ fun DebugTabContent(
 }
 
 @Composable
+private fun MinimalSegmentedPill(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .heightIn(min = 42.dp)
+            .clip(CircleShape)
+            .background(
+                if (selected) MaterialTheme.colorScheme.surface
+                else Color.Transparent,
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
 private fun DebugEventsPanel(
     events: List<DebugEventEntry>,
     modifier: Modifier = Modifier,
@@ -288,7 +322,7 @@ private fun DebugEventsPanel(
             modifier = modifier
                 .clip(RoundedCornerShape(18.dp))
                 .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp))
+                .border(0.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp))
                 .padding(24.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -300,7 +334,7 @@ private fun DebugEventsPanel(
                     imageVector = Icons.Rounded.BugReport,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(28.dp),
                 )
                 Text(
                     text = stringResource(R.string.debug_empty),
@@ -332,12 +366,22 @@ private fun DebugEventsPanel(
 
         LazyColumn(
             state = listState,
-            modifier = modifier.testTag("debug_events_list"),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(bottom = 16.dp),
+            modifier = modifier
+                .clip(RoundedCornerShape(18.dp))
+                .background(MaterialTheme.colorScheme.surface)
+                .border(0.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp))
+                .testTag("debug_events_list"),
+            contentPadding = PaddingValues(vertical = 4.dp),
         ) {
             items(events.size, key = { events[it].id }) { idx ->
                 DebugEventRow(entry = events[idx])
+                if (idx < events.lastIndex) {
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f),
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                }
             }
         }
     }
@@ -350,38 +394,43 @@ private fun RawLogsPanel(
     onClearRawLogs: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val terminalBg = Color(0xFF0E0E10)
+    val terminalHeader = Color(0xFF161618)
+    val terminalOutline = Color(0xFF28282C)
+
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(MaterialTheme.colorScheme.background)
-            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp))
+            .background(terminalBg)
+            .border(0.5.dp, terminalOutline, RoundedCornerShape(18.dp))
             .testTag("raw_logs_panel"),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surface)
-                .padding(start = 14.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+                .background(terminalHeader)
+                .padding(start = 16.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Icon(
                 imageVector = Icons.Rounded.Terminal,
                 contentDescription = null,
-                tint = ElectricCyan,
-                modifier = Modifier.size(18.dp),
+                tint = Color(0xFFA1A1AA),
+                modifier = Modifier.size(16.dp),
             )
             Text(
                 text = stringResource(R.string.debug_raw_title),
                 style = MaterialTheme.typography.labelLarge,
+                color = Color(0xFFF4F4F5),
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = "${rawLogs.size}",
-                style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                color = ElectricCyan,
+                style = MaterialTheme.typography.labelSmall,
+                color = Color(0xFFA1A1AA),
             )
             IconButton(
                 onClick = onCopyRawLogs,
@@ -390,7 +439,8 @@ private fun RawLogsPanel(
                 Icon(
                     imageVector = Icons.Rounded.ContentCopy,
                     contentDescription = stringResource(R.string.debug_btn_copy),
-                    modifier = Modifier.size(18.dp),
+                    tint = Color(0xFFD4D4D8),
+                    modifier = Modifier.size(17.dp),
                 )
             }
             IconButton(
@@ -400,12 +450,13 @@ private fun RawLogsPanel(
                 Icon(
                     imageVector = Icons.Rounded.DeleteOutline,
                     contentDescription = stringResource(R.string.debug_btn_clear),
-                    modifier = Modifier.size(18.dp),
+                    tint = Color(0xFFD4D4D8),
+                    modifier = Modifier.size(17.dp),
                 )
             }
         }
 
-        HorizontalDivider(color = MaterialTheme.colorScheme.outline)
+        HorizontalDivider(thickness = 0.5.dp, color = terminalOutline)
 
         if (rawLogs.isEmpty()) {
             Box(
@@ -417,7 +468,7 @@ private fun RawLogsPanel(
                 Text(
                     text = stringResource(R.string.debug_raw_empty),
                     style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = Color(0xFF71717A),
                 )
             }
         } else {
@@ -447,16 +498,16 @@ private fun RawLogsPanel(
                     modifier = Modifier
                         .fillMaxSize()
                         .testTag("debug_raw_logs_list"),
-                    contentPadding = PaddingValues(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    contentPadding = PaddingValues(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
                     items(rawLogs.size, key = { rawLogs[it].id }) { idx ->
                         val entry = rawLogs[idx]
                         val lineColor = when (entry.highlight) {
                             RawLogHighlight.MATCH -> ElectricCyan
                             RawLogHighlight.FAST_MATCH -> TechnicalAmber
-                            RawLogHighlight.ERROR -> Color(0xFFFF6B7A)
-                            RawLogHighlight.NORMAL -> MaterialTheme.colorScheme.onSurfaceVariant
+                            RawLogHighlight.ERROR -> Color(0xFFF87171)
+                            RawLogHighlight.NORMAL -> Color(0xFF9CA3AF)
                         }
                         Text(
                             text = entry.line,
@@ -483,7 +534,7 @@ private fun DebugMetricCell(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         Text(
             text = label,
@@ -494,7 +545,7 @@ private fun DebugMetricCell(
             text = value,
             style = MaterialTheme.typography.titleMedium.copy(
                 fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
             ),
             color = accent,
             maxLines = 1,
@@ -507,25 +558,22 @@ private fun DebugMetricCell(
 private fun DebugEventRow(entry: DebugEventEntry) {
     val accent = when (entry.kind) {
         DebugEventKind.TRIGGER -> EmeraldActive
-        DebugEventKind.CLICK -> ElectricCyan
+        DebugEventKind.CLICK -> MaterialTheme.colorScheme.onSurface
         DebugEventKind.RESET, DebugEventKind.BOUNCE -> TechnicalAmber
-        DebugEventKind.ERROR -> Color(0xFFFF6B7A)
+        DebugEventKind.ERROR -> Color(0xFFEF4444)
         DebugEventKind.SYSTEM -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(14.dp))
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
             modifier = Modifier
-                .size(8.dp)
+                .size(6.dp)
                 .clip(CircleShape)
                 .background(accent),
         )
@@ -544,14 +592,14 @@ private fun DebugEventRow(entry: DebugEventEntry) {
                 )
                 Text(
                     text = entry.timeLabel,
-                    style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                    style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Text(
                 text = entry.detail,
                 style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
