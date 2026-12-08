@@ -1,0 +1,104 @@
+<resources>
+    <string name="app_name">S Pen Radial</string>
+
+    <string name="accessibility_service_label">S Pen Radial</string>
+    <string name="accessibility_service_description">Detecta el triple clic del S Pen mediante logs del sistema y muestra el menú radial flotante.</string>
+
+    <string name="nav_home">Inicio</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_debug">Debug</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <string name="status_active">Activo</string>
+    <string name="status_inactive">Pendiente</string>
+    <string name="status_ready_desc">Escuchando triple clic del S Pen en cualquier pantalla mediante logs.</string>
+    <string name="status_pending_desc">Activa Accesibilidad y concede READ_LOGS para detectar el S Pen en cualquier app.</string>
+
+    <string name="btn_enable_accessibility">Activar Accesibilidad</string>
+    <string name="btn_preview_radial">Probar menú</string>
+    <string name="btn_copy_adb">Copiar comando</string>
+    <string name="btn_verify_read_logs">Verificar</string>
+
+    <string name="perm_accessibility_title">Servicio de accesibilidad</string>
+    <string name="perm_read_logs_title">Permiso READ_LOGS</string>
+    <string name="perm_battery_title">Batería sin restricciones</string>
+    <string name="perm_brightness_title">Control de brillo</string>
+
+    <string name="adb_card_title">Comando ADB (una sola vez)</string>
+    <string name="adb_card_body">Ejecuta este comando desde PC o Depuración inalámbrica y luego toca Verificar:</string>
+
+    <string name="apps_title">Apps Favoritas</string>
+    <string name="apps_subtitle">Hasta 6 accesos rápidos en el menú radial.</string>
+    <string name="apps_search_hint">Buscar app…</string>
+    <string name="apps_split_default">Abrir en pantalla dividida</string>
+    <string name="apps_selected_count">%1$d / 6</string>
+    <string name="apps_empty">Sin aplicaciones disponibles.</string>
+
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_triple_window">Intervalo entre clics</string>
+    <string name="settings_radial_size">Radio del menú</string>
+    <string name="settings_opacity">Opacidad</string>
+    <string name="settings_haptic">Vibración háptica</string>
+    <string name="settings_haptic_desc">Vibrar brevemente al abrir el menú radial.</string>
+
+    <string name="sector_screenshot">Captura</string>
+    <string name="sector_selective">Selectiva</string>
+    <string name="sector_controls">Controles</string>
+    <string name="sector_apps">Apps</string>
+    <string name="sector_close">Cerrar</string>
+
+    <string name="crop_title">Captura Selectiva — Arrastra con el S Pen</string>
+    <string name="crop_confirm">Capturar y Copiar</string>
+    <string name="crop_cancel">Cancelar</string>
+    <string name="crop_reset">Reiniciar</string>
+
+    <string name="controls_title">Controles Rápidos</string>
+    <string name="controls_brightness">Brillo</string>
+    <string name="controls_volume">Volumen</string>
+    <string name="controls_mute">Silenciar</string>
+    <string name="controls_unmute">Activar audio</string>
+    <string name="controls_lock">Bloquear</string>
+    <string name="controls_back">Volver</string>
+    <string name="controls_brightness_perm_needed">Toca para conceder permiso de brillo</string>
+
+    <string name="apps_overlay_title">Acceso Rápido</string>
+    <string name="apps_overlay_split_mode">Pantalla dividida</string>
+    <string name="apps_overlay_normal_mode">Ventana normal</string>
+    <string name="apps_overlay_none">Configura tus apps favoritas desde S Pen Radial</string>
+
+    <string name="toast_screenshot_saved">Captura guardada en Galería y copiada al portapapeles</string>
+    <string name="toast_screenshot_saved_gallery_only">Captura guardada en Galería</string>
+    <string name="toast_screenshot_error">No se pudo capturar la pantalla</string>
+    <string name="toast_requires_android_11">La captura directa requiere Android 11 o superior</string>
+    <string name="toast_adb_copied">Comando ADB copiado</string>
+
+    <string name="settings_section_detection">Detección del S Pen</string>
+    <string name="settings_section_radial">Menú y capturas</string>
+    <string name="settings_section_debug">Diagnóstico</string>
+    <string name="settings_required_clicks">Pulsaciones para activar</string>
+    <string name="settings_required_clicks_desc">Elige entre doble o triple clic del S Pen.</string>
+    <string name="settings_bounce_guard">Anti-rebote mínimo</string>
+    <string name="settings_fast_clicks">Capturar clics rápidos (#3.x)</string>
+    <string name="settings_fast_clicks_desc">Incluye pulsaciones rápidas bloqueadas por Air Command.</string>
+    <string name="settings_screenshot_delay">Espera antes de capturar</string>
+    <string name="settings_auto_copy">Copiar captura al portapapeles</string>
+    <string name="settings_auto_copy_desc">Copia automáticamente cada captura además de guardarla en Galería.</string>
+    <string name="settings_wm_logs">Incluir eventos WindowManager (308)</string>
+    <string name="settings_wm_logs_desc">Muestra los eventos de botón 308 en el panel de logs.</string>
+
+    <string name="debug_title">Debug y logs en vivo</string>
+    <string name="debug_subtitle">Inspecciona retardos, intervalos y el flujo crudo de logcat.</string>
+    <string name="debug_metric_reader">Lector</string>
+    <string name="debug_metric_pipe_delay">Retardo log</string>
+    <string name="debug_metric_click_gap">Intervalo clic</string>
+    <string name="debug_btn_restart">Reiniciar</string>
+    <string name="debug_btn_copy">Copiar</string>
+    <string name="debug_btn_clear">Limpiar</string>
+    <string name="debug_tab_events">Eventos</string>
+    <string name="debug_tab_raw_logs">Panel de logs</string>
+    <string name="debug_raw_title">Panel de logs (logcat)</string>
+    <string name="debug_raw_empty">Sin líneas en logcat todavía. Pulsa el S Pen o activa WindowManager 308.</string>
+    <string name="debug_empty">Sin eventos aún. Pulsa el botón del S Pen para ver los tiempos.</string>
+    <string name="toast_debug_copied">Registro debug copiado</string>
+    <string name="toast_raw_logs_copied">Logs crudos copiados</string>
+</resources>

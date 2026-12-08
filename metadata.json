@@ -1,0 +1,6 @@
+{
+  "name": "S Pen Radial",
+  "description": "Menú circular flotante activado por triple clic del botón del S Pen para Samsung Galaxy Tab S6 Lite (2024) con captura completa, captura selectiva, controles rápidos y lanzador de apps en pantalla dividida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
